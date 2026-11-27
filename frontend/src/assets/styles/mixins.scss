@@ -1,0 +1,55 @@
+// 桌面端侧边栏宽度变量
+$sidebar-width-md: 208px;
+$sidebar-width-lg: 236px;
+
+// 响应式容器宽度 mixin（桌面端铺开利用屏幕空间）
+@mixin responsive-container-width {
+  width: 100%;
+  max-width: 100%;
+}
+
+// 居中固定定位容器 mixin（桌面端避开左侧固定侧边栏）
+@mixin centered-fixed-container {
+  position: fixed;
+  left: 0;
+  right: 0;
+  width: auto;
+  transform: none;
+
+  @media screen and (min-width: 768px) {
+    left: $sidebar-width-md;
+  }
+
+  @media screen and (min-width: 1024px) {
+    left: $sidebar-width-lg;
+  }
+}
+
+// 弹窗居中 mixin
+@mixin popup-centered {
+  @media screen and (min-width: 600px) {
+    left: auto !important;
+    right: auto !important;
+    inset-inline: 0 !important;
+    margin-inline: auto !important;
+    max-width: 680px;
+    width: 100%;
+  }
+}
+
+@mixin tabbar-responsive {
+  @include centered-fixed-container;
+  border-radius: 16px;
+}
+
+// 响应式断点变量
+$breakpoint-sm: 600px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1280px;
+
+// 容器最大宽度变量
+$container-width-sm: 100%;
+$container-width-md: 100%;
+$container-width-lg: 100%;
+$container-width-xl: 1440px;
